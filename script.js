@@ -33,7 +33,7 @@ function initScrollAnimations() {
     }, observerOptions);
 
     // Observe all elements with fade-in class
-    const animatedElements = document.querySelectorAll('.glass-card, .tech-block, .mitigation-card, .poc-content > *, .section-header');
+    const animatedElements = document.querySelectorAll('.glass-card, .tech-block, .mitigation-card, .poc-content > *, .section-header, .faq-item');
     animatedElements.forEach(el => {
         observer.observe(el);
     });

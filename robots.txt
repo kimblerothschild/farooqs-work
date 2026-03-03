@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Block non-content paths
+Disallow: /api/
+
+Sitemap: https://secresearch.dev/sitemap.xml

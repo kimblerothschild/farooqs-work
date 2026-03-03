@@ -9,9 +9,30 @@
     <meta name="keywords"
         content="TP-Link, CVE-2025-9961, router exploit, cybersecurity, vulnerability, RCE, buffer overflow">
     <meta name="author" content="Security Research Blog">
+    <meta name="robots" content="index, follow, max-snippet:150, max-image-preview:large">
+    <link rel="canonical" href="https://secresearch.dev/cve-2025-9961">
+
+    <!-- Open Graph -->
     <meta property="og:title" content="CVE-2025-9961: Critical TP-Link Router Exploit">
-    <meta property="og:description" content="Analysis of a zero-day RCE vulnerability affecting TP-Link routers">
+    <meta property="og:description" content="Analysis of a zero-day RCE vulnerability affecting TP-Link routers. CVSS 8.6 stack buffer overflow in CWMP protocol.">
     <meta property="og:type" content="article">
+    <meta property="og:url" content="https://secresearch.dev/cve-2025-9961">
+    <meta property="og:image" content="https://secresearch.dev/images/cve-2025-9961-og.png">
+    <meta property="og:site_name" content="SecResearch">
+    <meta property="article:published_time" content="2025-01-15T00:00:00Z">
+    <meta property="article:modified_time" content="2025-01-20T00:00:00Z">
+    <meta property="article:section" content="Vulnerability Research">
+    <meta property="article:tag" content="CVE">
+    <meta property="article:tag" content="TP-Link">
+    <meta property="article:tag" content="RCE">
+    <meta property="article:tag" content="Buffer Overflow">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="CVE-2025-9961: Critical TP-Link Router Exploit">
+    <meta name="twitter:description" content="Analysis of a zero-day RCE vulnerability affecting TP-Link routers. CVSS 8.6 stack buffer overflow in CWMP protocol.">
+    <meta name="twitter:image" content="https://secresearch.dev/images/cve-2025-9961-og.png">
+
     <title>CVE-2025-9961: Critical TP-Link Router Exploit | Security Research</title>
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,6 +40,131 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400;600&display=swap"
         rel="stylesheet">
+
+    <!-- Structured Data: Organization -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "SecResearch",
+      "url": "https://secresearch.dev",
+      "logo": "https://secresearch.dev/images/logo.png",
+      "description": "Security research blog focused on analyzing and documenting critical vulnerabilities in network devices and IoT systems.",
+      "sameAs": [
+        "https://twitter.com/secresearch",
+        "https://github.com/secresearch"
+      ]
+    }
+    </script>
+
+    <!-- Structured Data: Article -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "CVE-2025-9961: Critical Zero-Day RCE in TP-Link Routers",
+      "description": "Deep dive into CVE-2025-9961: A critical zero-day remote code execution vulnerability in TP-Link routers via stack buffer overflow in the CWMP protocol.",
+      "image": "https://secresearch.dev/images/cve-2025-9961-og.png",
+      "author": {
+        "@type": "Organization",
+        "name": "SecResearch",
+        "url": "https://secresearch.dev"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "SecResearch",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://secresearch.dev/images/logo.png"
+        }
+      },
+      "datePublished": "2025-01-15",
+      "dateModified": "2025-01-20",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://secresearch.dev/cve-2025-9961"
+      },
+      "keywords": ["CVE-2025-9961", "TP-Link", "router exploit", "RCE", "buffer overflow", "CWMP", "TR-069"]
+    }
+    </script>
+
+    <!-- Structured Data: BreadcrumbList -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://secresearch.dev"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Vulnerabilities",
+          "item": "https://secresearch.dev/vulnerabilities"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "CVE-2025-9961",
+          "item": "https://secresearch.dev/cve-2025-9961"
+        }
+      ]
+    }
+    </script>
+
+    <!-- Structured Data: FAQPage (AEO optimized) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is CVE-2025-9961?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "CVE-2025-9961 is a critical zero-day remote code execution vulnerability in TP-Link routers with a CVSS score of 8.6. It exploits a stack buffer overflow in the CWMP (TR-069) management protocol, allowing attackers to execute arbitrary code without authentication."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which TP-Link routers are affected by CVE-2025-9961?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The primary affected devices are the TP-Link Archer AX10 and TP-Link Archer AX1500. Other TP-Link models using the CWMP (TR-069) protocol with vulnerable firmware versions may also be affected."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can I protect my TP-Link router from CVE-2025-9961?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Update your router firmware immediately from the TP-Link support site. If a patch is not yet available, disable the CWMP/TR-069 protocol in Settings → Advanced → Remote Management, restrict WAN access, and monitor network traffic for unusual CWMP activity."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the CVSS score of CVE-2025-9961?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "CVE-2025-9961 has a CVSS score of 8.6 (High Severity). The attack vector is network-based, requires no authentication or user interaction, and can result in full root-level code execution on the affected router."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does the CVE-2025-9961 exploit work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The exploit sends a specially crafted CWMP request to the router's TR-069 service on port 7547. This triggers a stack buffer overflow due to insufficient input validation, allowing the attacker to overwrite return addresses, bypass ASLR using ROP gadgets, and execute arbitrary shellcode with root privileges."
+          }
+        }
+      ]
+    }
+    </script>
 </head>
 
 <body>
@@ -37,6 +183,7 @@
                 <li><a href="#technical">Technical Details</a></li>
                 <li><a href="#mitigation">Mitigation</a></li>
                 <li><a href="#poc">PoC</a></li>
+                <li><a href="#faq">FAQ</a></li>
             </ul>
         </div>
     </nav>
@@ -359,6 +506,43 @@ TARGET_PORT = <span class="number">7547</span>  <span class="comment"># CWMP def
                         <li><strong>Shellcode:</strong> Establishes reverse shell connection to attacker</li>
                         <li><strong>Buffer Overflow:</strong> Corrupts stack to hijack control flow</li>
                     </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section (AEO optimized: answer-first, self-contained) -->
+    <section class="section" id="faq">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2 class="section-title">Frequently Asked Questions</h2>
+                <div class="title-underline"></div>
+            </div>
+
+            <div class="faq-content">
+                <div class="faq-item fade-in">
+                    <h3>What is CVE-2025-9961?</h3>
+                    <p>CVE-2025-9961 is a critical zero-day remote code execution vulnerability in TP-Link routers with a CVSS score of 8.6. It exploits a stack buffer overflow in the CWMP (TR-069) management protocol, allowing attackers to execute arbitrary code without authentication.</p>
+                </div>
+
+                <div class="faq-item fade-in">
+                    <h3>Which TP-Link routers are affected by CVE-2025-9961?</h3>
+                    <p>The primary affected devices are the TP-Link Archer AX10 and TP-Link Archer AX1500. Other TP-Link models using the CWMP (TR-069) protocol with vulnerable firmware versions may also be affected.</p>
+                </div>
+
+                <div class="faq-item fade-in">
+                    <h3>How can I protect my TP-Link router from CVE-2025-9961?</h3>
+                    <p>Update your router firmware immediately from the <a href="https://www.tp-link.com/support/download/" class="card-link">TP-Link support site</a>. If a patch is not yet available, disable the CWMP/TR-069 protocol in Settings &rarr; Advanced &rarr; Remote Management, restrict WAN access, and monitor network traffic for unusual CWMP activity.</p>
+                </div>
+
+                <div class="faq-item fade-in">
+                    <h3>What is the CVSS score of CVE-2025-9961?</h3>
+                    <p>CVE-2025-9961 has a CVSS score of 8.6 (High Severity). The attack vector is network-based, requires no authentication or user interaction, and can result in full root-level code execution on the affected router.</p>
+                </div>
+
+                <div class="faq-item fade-in">
+                    <h3>How does the CVE-2025-9961 exploit work?</h3>
+                    <p>The exploit sends a specially crafted CWMP request to the router's TR-069 service on port 7547. This triggers a stack buffer overflow due to insufficient input validation, allowing the attacker to overwrite return addresses, bypass ASLR using ROP gadgets, and execute arbitrary shellcode with root privileges.</p>
                 </div>
             </div>
         </div>
